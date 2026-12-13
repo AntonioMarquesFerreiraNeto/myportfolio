@@ -1,26 +1,50 @@
 <div class="section-components" [@fadeInOnEnter]>
     <div class="container-pag">
         <div class="conteudo">
-            <h3 *ngIf="!trueAboutImagem">Highlights</h3>
+            <h1>Sobre mim</h1>
             <div class="text">
-                Meu nome é Antonio Marques Ferreira Neto, tenho 23 anos, e sou formado em Sistemas de Informação
-                pela Universidade Estadual de Goiás - UEG, e atualmente atuo como programador .NET. Pela minha
-                paixão por desenvolvimento de software, estou
-                constantemente aprimorando minhas soft e hard skills, resultando em uma aptidão pela concepção e
-                resolução
-                na solução de problemas por meio da técnica, seja trabalhando com .NET, ASP.NET, APIs REST, C#,
-                Angular ou outras tecnologias de alto desempenho. Já que, o importante é apreciar e superar desafios!
+                <p>
+                    Sou desenvolvedor .NET, bacharel em Sistemas de Informação pela Universidade Estadual de
+                    Goiás (UEG), com experiência no desenvolvimento, manutenção e evolução de sistemas de
+                    gestão empresarial (ERP).
+                </p>
+                <p>
+                    Atuo principalmente no desenvolvimento back-end com C#, ASP.NET Core e .NET Framework,
+                    construindo APIs REST, implementando regras de negócio e atuando em aplicações MVC
+                    multi-tenant. Possuo experiência com SQL Server, Entity Framework, Dapper e Redis.
+                </p>
+                <p>
+                    No desenvolvimento de aplicações, utilizo arquitetura em camadas, CQRS com MediatR,
+                    Repository Pattern, Unit of Work e injeção de dependências. Aplico princípios SOLID,
+                    priorizando a separação de responsabilidades, a inversão de dependência e o baixo
+                    acoplamento entre componentes.
+                </p>
+                <p>
+                    Também desenvolvo integrações com marketplaces, plataformas financeiras e serviços externos,
+                    trabalhando com webhooks, autenticação OAuth 2.0, mensageria e processamento assíncrono.
+                    Tenho experiência com RabbitMQ e serviços do Azure, como Service Bus, Functions, Logic Apps
+                    e Blob Storage.
+                </p>
+                <p>
+                    No front-end, trabalho com Angular, TypeScript, JavaScript, Razor, jQuery e Bootstrap,
+                    desenvolvendo interfaces e funcionalidades voltadas às necessidades do negócio.
+                </p>
+                <p>
+                    Tenho interesse em arquitetura de software, modernização de sistemas legados e boas práticas
+                    de desenvolvimento, buscando construir soluções que facilitem a manutenção e a evolução
+                    das aplicações.
+                </p>
             </div>
             <div class="tags" *ngIf="!larguraMinima">
                 <div class="tag">Angular</div>
                 <div class="tag">.NET</div>
-                <div class="tag">AspNet MVC</div>
-                <div class="tag">Sql Server</div>
+                <div class="tag">ASP.NET MVC</div>
+                <div class="tag">SQL Server</div>
             </div>
         </div>
-        <img src="assets/home-imagem.jpg" *ngIf="!trueAboutImagem else cardtemplate">
+        <img alt="" src="assets/home-imagem.jpg" *ngIf="!trueAboutImagem else cardtemplate">
         <ng-template #cardtemplate>
-            <img src="assets/cardabout.avif" class="aboutcard">
+            <img alt="" src="assets/cardabout.avif" class="aboutcard">
         </ng-template>
     </div>
 </div>

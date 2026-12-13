@@ -1,4 +1,4 @@
-import { Component, HostListener, LOCALE_ID, OnInit } from '@angular/core';
+import { Component, HostListener, LOCALE_ID, OnInit, TemplateRef } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog'
 import { MatMenuModule } from '@angular/material/menu';
@@ -34,11 +34,10 @@ export class MenuComponent implements OnInit {
 
   displayFormContate() {
     this.dialog.open(ContatemeComponent, {
-      width: '700px',
-      minWidth: '300px',
-      height: '80%',
-      maxHeight: '100%',
-      panelClass: 'fade-in-out',
+      width: '560px',
+      maxWidth: '94vw',
+      maxHeight: '92dvh',
+      ariaLabel: 'Fale comigo',
     });
   }
 
@@ -57,6 +56,15 @@ export class MenuComponent implements OnInit {
     const currentRole = this.router.routerState.snapshot.url;
     const firstSegment = currentRole.split('/')[1];
     return firstSegment == nameComponent;
+  }
+
+  openResume(template: TemplateRef<unknown>) {
+    this.dialog.open(template, {
+      width: '420px',
+      maxWidth: '94vw',
+      ariaLabelledBy: 'resume-title',
+      ariaDescribedBy: 'resume-description',
+    });
   }
 
   SendNotification() {

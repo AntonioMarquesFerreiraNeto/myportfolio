@@ -1,5 +1,10 @@
 .menu-component {
+    display: block;
     position: sticky;
-    width: 100%;
-    z-index: 2;
+    top: 0;
+    z-index: 10;
+}
+
+main {
+    min-height: calc(100svh - var(--header) - var(--footer));
 }

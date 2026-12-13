@@ -48,7 +48,7 @@ export class ContatemeComponent implements OnInit {
     this.contatoService.EnviarMensagem(data).subscribe({
       next: () => {
         this.dialog.closeAll();
-        this.snackBar.open("Mensagem enviada com sucesso!", "✖", {
+        this.snackBar.open("Mensagem enviada. Obrigado pelo contato!", "✖", {
           duration: 3000,
           verticalPosition: 'bottom',
           horizontalPosition: 'center'
@@ -56,7 +56,7 @@ export class ContatemeComponent implements OnInit {
       },
       error: () =>{
         this.dialog.closeAll();
-        this.snackBar.open("Desculpe, não conseguimos processar sua solicitação.", "✖", {
+        this.snackBar.open("Não foi possível enviar a mensagem. Tente novamente.", "✖", {
           duration: 3000,
           verticalPosition: 'bottom',
           horizontalPosition: 'center'

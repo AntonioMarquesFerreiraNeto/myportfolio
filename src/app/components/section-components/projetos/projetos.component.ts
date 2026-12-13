@@ -17,19 +17,19 @@ import { fadeInOnEnterAnimation } from 'angular-animations';
 export class ProjetosComponent {
   panelOpenState = false;
   imagensBus = [
-    'assets/listcardbus/img01-bus.png',
-    'assets/listcardbus/img1-bus.png',
-    'assets/listcardbus/img2-bus.png',
-    'assets/listcardbus/img3-bus.png',
-    'assets/listcardbus/img4-bus.png',
-    'assets/listcardbus/img5-bus.png',
-    'assets/listcardbus/img6-bus.png',
-    'assets/listcardbus/img7-bus.png',
-    'assets/listcardbus/img8-bus.png',
-    'assets/listcardbus/img9-bus.png',
-    'assets/listcardbus/img10-bus.png',
-    'assets/listcardbus/img11-bus.png',
-    'assets/listcardbus/img12-bus.png',
+    'assets/buses-control-v2/buses-print-0.jpeg',
+    'assets/buses-control-v2/buses-print-1.jpeg',
+    'assets/buses-control-v2/buses-print-2.jpeg',
+    'assets/buses-control-v2/buses-print-4.jpeg',
+    'assets/buses-control-v2/buses-print-5.jpeg',
+    'assets/buses-control-v2/buses-print-6.jpeg',
+    'assets/buses-control-v2/buses-print-7.jpeg',
+    'assets/buses-control-v2/buses-print-8.jpeg',
+    'assets/buses-control-v2/buses-print-9.jpeg',
+    'assets/buses-control-v2/buses-print-10.jpeg',
+    'assets/buses-control-v2/buses-print-11.jpeg',
+    'assets/buses-control-v2/buses-print-12.jpeg',
+    'assets/buses-control-v2/buses-print-13.jpeg',
   ];
 
   imagensGambi = [

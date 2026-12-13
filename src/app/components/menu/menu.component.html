@@ -1,22 +1,34 @@
 <nav class="mymenu padding-components">
-    <h3>Software <span>Developer</span></h3>
+    <a class="brand" routerLink="/home">Antonio <span>Marques</span></a>
     <div class="flex-list" *ngIf="!larguraMinima else barstemplate">
         <nav class="list-menu">
-            <a class="opcao" routerLink="/home" [class.componentSelect]="validaRota('home')">Home</a>
-            <a class="opcao" routerLink="/about" [class.componentSelect]="validaRota('about')">About</a>
-            <a class="opcao" routerLink="/projetos" [class.componentSelect]="validaRota('projetos')">Projects</a>
-            <a class="opcao" href="assets/Currículo - Antonio Marques Ferreira Neto.pdf" download (click)="SendNotification()">Curriculum</a>
+            <a class="opcao" routerLink="/home" [class.componentSelect]="validaRota('home') || validaRota('')">Início</a>
+            <a class="opcao" routerLink="/about" [class.componentSelect]="validaRota('about')">Sobre mim</a>
+            <a class="opcao" routerLink="/projetos" [class.componentSelect]="validaRota('projetos')">Projetos</a>
+            <button type="button" class="opcao" (click)="openResume(resume)" aria-haspopup="dialog">Currículo</button>
         </nav>
-        <button (click)="displayFormContate()" class="button-class color-edit">Contate-me</button>
+        <button (click)="displayFormContate()" class="button-class color-edit">Contato</button>
     </div>
     <ng-template #barstemplate>
-        <div class="bars-template" [mat-menu-trigger-for]="menu"><i class="fa-solid fa-bars"></i></div>
+        <button type="button" aria-label="Abrir menu" class="bars-template" [mat-menu-trigger-for]="menu"><i class="fa-solid fa-bars"></i></button>
         <mat-menu #menu="matMenu">
-            <button routerLink="/home" mat-menu-item>Home</button>
-            <button routerLink="/about" mat-menu-item>About</button>
-            <button routerLink="/projetos" mat-menu-item>Projects</button>
-            <button (click)="displayFormContate()" mat-menu-item>Contate-me</button>
-            <a href="assets/Currículo - Antonio Marques Ferreira Neto.pdf" target="_blank" mat-menu-item>Curriculum</a>
+            <button routerLink="/home" mat-menu-item>Início</button>
+            <button routerLink="/about" mat-menu-item>Sobre mim</button>
+            <button routerLink="/projetos" mat-menu-item>Projetos</button>
+            <button (click)="displayFormContate()" mat-menu-item>Contato</button>
+            <button mat-menu-item (click)="openResume(resume)" aria-haspopup="dialog">Currículo</button>
         </mat-menu>
     </ng-template>
 </nav>
+
+<ng-template #resume let-dialogRef="dialogRef">
+    <section class="resume">
+        <h2 id="resume-title">Baixar currículo?</h2>
+        <p id="resume-description">O currículo de Antonio Marques será salvo no seu dispositivo em formato PDF.</p>
+        <div class="resume-actions">
+            <button type="button" class="cancel" (click)="dialogRef.close()">Cancelar</button>
+            <a class="button-class" href="assets/Currículo - Antonio Marques Ferreira Neto.pdf"
+               download (click)="dialogRef.close(); SendNotification()">Baixar PDF</a>
+        </div>
+    </section>
+</ng-template>
