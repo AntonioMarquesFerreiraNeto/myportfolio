@@ -3,10 +3,8 @@
 <div class="myprojects">
     <div class="myproject">
         <ngb-carousel class="buses-carousel">
-            <ng-template ngbSlide *ngFor="let item of imagensBus">
-                <div class="picsum-img-wrapper">
-                    <img class="imagem" [src]="item" alt="Tela do Buses Control" />
-                </div>
+            <ng-template ngbSlide *ngFor="let item of imagensBus; index as i">
+                <ng-container *ngTemplateOutlet="thumbnail; context: { $implicit: imagensBus, title: 'Buses Control', index: i }"></ng-container>
             </ng-template>
         </ngb-carousel>
         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
@@ -50,10 +48,8 @@
     </div>
     <div class="myproject">
         <ngb-carousel>
-            <ng-template ngbSlide *ngFor="let item of imagensGambi">
-                <div class="picsum-img-wrapper">
-                    <img class="imagem" [src]="item" alt="Tela do Gambiarra Brasil" />
-                </div>
+            <ng-template ngbSlide *ngFor="let item of imagensGambi; index as i">
+                <ng-container *ngTemplateOutlet="thumbnail; context: { $implicit: imagensGambi, title: 'Gambiarra Brasil', index: i }"></ng-container>
             </ng-template>
         </ngb-carousel>
         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
@@ -83,10 +79,8 @@
     </div>
     <div class="myproject">
         <ngb-carousel>
-            <ng-template ngbSlide *ngFor="let item of imagensMedical">
-                <div class="picsum-img-wrapper">
-                    <img class="imagem" [src]="item" alt="Tela do sistema de registros cirúrgicos" />
-                </div>
+            <ng-template ngbSlide *ngFor="let item of imagensMedical; index as i">
+                <ng-container *ngTemplateOutlet="thumbnail; context: { $implicit: imagensMedical, title: 'Registros cirúrgicos', index: i }"></ng-container>
             </ng-template>
         </ngb-carousel>
         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
@@ -113,7 +107,7 @@
         </mat-expansion-panel>
     </div>
     <div class="myproject">
-        <img class="imagem" alt="" src="{{imagensSugar[0]}}">
+        <ng-container *ngTemplateOutlet="thumbnail; context: { $implicit: imagensSugar, title: 'Estoque de açúcar', index: 0 }"></ng-container>
         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
             <mat-expansion-panel-header>
                 <mat-panel-title>
@@ -140,7 +134,7 @@
         </mat-expansion-panel>
     </div>
     <div class="myproject">
-        <img class="imagem" alt="" src="assets/moments.png">
+        <ng-container *ngTemplateOutlet="thumbnail; context: { $implicit: ['assets/moments.png'], title: 'Moments', index: 0 }"></ng-container>
         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
             <mat-expansion-panel-header>
                 <mat-panel-title>
@@ -166,7 +160,7 @@
         </mat-expansion-panel>
     </div>
     <div class="myproject">
-        <img class="imagem" alt="" src="assets/dotnetmaui.png">
+        <ng-container *ngTemplateOutlet="thumbnail; context: { $implicit: ['assets/dotnetmaui.png'], title: 'Movimento browniano', index: 0 }"></ng-container>
         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
             <mat-expansion-panel-header>
                 <mat-panel-title>
@@ -193,7 +187,7 @@
         </mat-expansion-panel>
     </div>
     <div class="myproject">
-        <img class="imagem" alt="" src="assets/restAPI_capa.png">
+        <ng-container *ngTemplateOutlet="thumbnail; context: { $implicit: ['assets/restAPI_capa.png'], title: 'Veículos e motoristas', index: 0 }"></ng-container>
         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
             <mat-expansion-panel-header>
                 <mat-panel-title>
@@ -220,7 +214,7 @@
         </mat-expansion-panel>
     </div>
     <div class="myproject">
-        <img class="imagem" alt="" src="assets/spotifyclone.png">
+        <ng-container *ngTemplateOutlet="thumbnail; context: { $implicit: ['assets/spotifyclone.png'], title: 'Spotify', index: 0 }"></ng-container>
         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
             <mat-expansion-panel-header>
                 <mat-panel-title>
@@ -246,7 +240,7 @@
         </mat-expansion-panel>
     </div>
     <div class="myproject">
-        <img class="imagem" alt="" src="assets/finance01.png">
+        <ng-container *ngTemplateOutlet="thumbnail; context: { $implicit: ['assets/finance01.png'], title: 'Finanças', index: 0 }"></ng-container>
         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
             <mat-expansion-panel-header>
                 <mat-panel-title>
@@ -271,3 +265,41 @@
     </div>
 </div>
 </div>
+
+<ng-template #thumbnail let-images let-title="title" let-index="index">
+    <button type="button" class="thumbnail" aria-haspopup="dialog"
+            [attr.aria-label]="'Ampliar imagem de ' + title + ', ' + (index + 1) + ' de ' + images.length"
+            (click)="openPreview(preview, images, title, index)">
+        <img class="imagem" [src]="images[index]" alt="">
+        <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+    </button>
+</ng-template>
+
+<dialog #preview class="preview" aria-labelledby="preview-title"
+        (keydown.arrowleft)="changeImage(-1)" (keydown.arrowright)="changeImage(1)"
+        (click)="$event.target === preview && preview.close()">
+    <div class="preview-body">
+        <header>
+            <h2 id="preview-title">{{ previewTitle }}</h2>
+            <div class="navigation" *ngIf="previewImages.length > 1">
+                <button type="button" aria-label="Imagem anterior" (click)="changeImage(-1)">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+                <span aria-live="polite">{{ previewIndex + 1 }} de {{ previewImages.length }}</span>
+                <button type="button" aria-label="Próxima imagem" (click)="changeImage(1)">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button type="button" autofocus aria-label="Fechar prévia" (click)="preview.close()">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+        </header>
+        <div class="viewport" [class.buses-preview]="previewImages === imagensBus">
+            <button *ngIf="previewImages.length" type="button" class="zoom" [class.zoomed]="zoomed"
+                    [attr.aria-label]="zoomed ? 'Ajustar à tela' : 'Ampliar detalhes'"
+                    (click)="zoomed = !zoomed">
+                <img [src]="previewImages[previewIndex]" [alt]="previewTitle + ' — imagem ' + (previewIndex + 1)">
+            </button>
+        </div>
+    </div>
+</dialog>

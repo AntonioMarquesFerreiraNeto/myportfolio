@@ -15,6 +15,26 @@ import { fadeInOnEnterAnimation } from 'angular-animations';
   ]
 })
 export class ProjetosComponent {
+  previewImages: string[] = [];
+  previewTitle = '';
+  previewIndex = 0;
+  zoomed = false;
+
+  openPreview(dialog: HTMLDialogElement, images: string[], title: string, index: number) {
+    this.previewImages = images;
+    this.previewTitle = title;
+    this.previewIndex = index;
+    this.zoomed = false;
+    dialog.showModal();
+  }
+
+  changeImage(step: number) {
+    const count = this.previewImages.length;
+    if (count < 2) return;
+    this.zoomed = false;
+    this.previewIndex = (this.previewIndex + step + count) % count;
+  }
+
   panelOpenState = false;
   imagensBus = [
     'assets/buses-control-v2/buses-print-0.jpeg',

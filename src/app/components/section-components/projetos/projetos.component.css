@@ -18,16 +18,158 @@
     box-shadow: 0 5px 18px #182c590a;
 }
 
+.thumbnail {
+    display: block;
+    position: relative;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    background: white;
+    cursor: zoom-in;
+    outline-offset: -3px;
+}
+
+.thumbnail i {
+    position: absolute;
+    inset: .6rem .6rem auto auto;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    color: white;
+    background: #101e41cc;
+}
+
+.thumbnail:hover i, .thumbnail:focus-visible i {
+    background: var(--blue);
+}
+
 .imagem {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: contain;
-    background: #f4f6fb;
 }
 
 .buses-carousel .imagem {
+    aspect-ratio: auto;
+    height: auto;
     filter: brightness(90%);
+}
+
+.preview {
+    --available-height: calc(94dvh - 56px);
+    width: min(94vw, 1680px, var(--available-height) * 16 / 9);
+    max-width: 94vw;
+    max-height: 94dvh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f5f5f6;
+    color-scheme: dark;
+}
+
+.preview::backdrop {
+    background: rgb(17 19 23 / 93%);
+}
+
+.preview header, .navigation {
+    display: flex;
+    align-items: center;
+}
+
+.preview header {
+    height: 56px;
+    gap: .5rem;
+}
+
+.preview h2 {
+    margin: 0 auto 0 0;
+    font: 600 1rem/1.25 var(--font);
+    color: inherit;
+}
+
+.navigation {
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.navigation span {
+    width: 4rem;
+    text-align: center;
+}
+
+.preview button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    outline-color: white;
+    outline-offset: -3px;
+}
+
+.preview header button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+.preview header button:hover {
+    background: rgb(255 255 255 / 12%);
+}
+
+.viewport {
+    overflow: auto;
+    aspect-ratio: 16 / 9;
+    overscroll-behavior: contain;
+    border-radius: 8px;
+}
+
+.zoom {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+}
+
+.zoom img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.buses-preview .zoom:not(.zoomed) img {
+    /* Todos os prints ocupam a altura do menor, centralizados na área 16:9. */
+    height: auto;
+    aspect-ratio: 1600 / 812;
+    object-fit: fill;
+}
+
+.zoomed {
+    width: max(180%, 1100px);
+    height: auto;
+    cursor: zoom-out;
+}
+
+.zoomed img {
+    height: auto;
+}
+
+@media (max-width: 480px) {
+    .preview header {
+        gap: 0;
+    }
+
+    .preview h2 {
+        font-size: .875rem;
+    }
+
 }
 
 .myproject mat-expansion-panel {

@@ -1,8 +1,9 @@
 :root {
     --ink: #162342;
     --muted: #495873;
-    --blue: #294dcc;
-    --blue-dark: #183698;
+    --blue: #3864e8;
+    --blue-dark: #3055c7;
+    --blue-heading: #416ff5;
     --line: #dfe5f1;
     --tint: #eff3ff;
     --font: 'Manrope', 'Segoe UI', sans-serif;
@@ -22,7 +23,7 @@ body.mat-typography {
 
 .mat-typography h1 {
     margin: 0;
-    color: var(--blue);
+    color: var(--blue-heading);
     font: 750 clamp(2rem, 4vw, 3.25rem)/1.15 var(--font);
     letter-spacing: -.045em;
 }
@@ -51,6 +52,18 @@ body.mat-typography {
 :focus-visible {
     outline: 3px solid var(--blue);
     outline-offset: 3px;
+}
+
+body:has(dialog.preview[open]) {
+    overflow: hidden;
+}
+
+.myproject .carousel-control-prev,
+.myproject .carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    height: 44px;
 }
 
 .myproject .carousel-control-prev-icon,
